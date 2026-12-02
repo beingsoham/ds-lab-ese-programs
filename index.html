@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Lab – ESE Programs</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1c1f24; --muted: #5d6573;
+    --border: #e2e5ea; --accent: #2f6fde; --code-bg: #16181d; --code-text: #e6e6e6;
+    --kw: #c792ea; --ty: #82aaff; --str: #c3e88d; --com: #7f8796; --num: #f78c6c; --pre: #ffcb6b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --panel: #171a20; --text: #e7e9ee; --muted: #9aa2b1;
+            --border: #262a33; --accent: #6b9bff; --code-bg: #0b0d10; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--text); }
+  .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 20px 12px;
+        border-right: 1px solid var(--border); background: var(--panel); }
+  nav h1 { font-size: 16px; margin: 0 8px 4px; }
+  nav p { font-size: 12px; color: var(--muted); margin: 0 8px 14px; }
+  nav input { width: 100%; padding: 8px 10px; margin-bottom: 10px; border-radius: 8px;
+              border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; }
+  nav a { display: flex; gap: 10px; padding: 6px 8px; border-radius: 6px; color: var(--text);
+          text-decoration: none; font-size: 13.5px; line-height: 1.35; }
+  nav a span { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+  nav a:hover, nav a.active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  nav a.active span { color: var(--accent); }
+  main { padding: 28px clamp(16px, 4vw, 48px); max-width: 1000px; min-width: 0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+          padding: 22px 22px 18px; margin-bottom: 28px; }
+  .head { display: flex; align-items: baseline; gap: 12px; }
+  .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  h2 { margin: 0; font-size: 19px; }
+  .stmt { margin: 10px 0 16px; padding: 12px 14px; border-left: 3px solid var(--accent);
+          background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 8px 8px 0; }
+  .code { border-radius: 10px; overflow: hidden; background: var(--code-bg); }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 14px;
+         font: 12px ui-monospace, monospace; color: #9aa2b1; border-bottom: 1px solid #262a33; }
+  .copy { font: 600 13px system-ui, sans-serif; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+          border: 0; background: var(--accent); color: #fff; }
+  .copy.done { background: #2e9d5a; }
+  pre { margin: 0; padding: 14px 16px; overflow-x: auto; max-height: 70vh; }
+  code { font: 13.5px/1.55 ui-monospace, "JetBrains Mono", Consolas, monospace; color: var(--code-text); tab-size: 4; }
+  .k { color: var(--kw); } .t { color: var(--ty); } .s { color: var(--str); }
+  .c { color: var(--com); font-style: italic; } .n { color: var(--num); } .p { color: var(--pre); }
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <h1>DS Lab – ESE Programs</h1>
+    <p>19 problems · C solutions</p>
+    <input id="filter" type="search" placeholder="Filter problems…">
+    <div id="links">
+<a href="#p1"><span>01</span>Stack: Reverse, Parenthesis, Palindrome</a>
+<a href="#p2"><span>02</span>Infix to Postfix</a>
+<a href="#p3"><span>03</span>Infix to Prefix</a>
+<a href="#p4"><span>04</span>Simple / Linear Queue</a>
+<a href="#p5"><span>05</span>Circular Queue</a>
+<a href="#p6"><span>06</span>Input Restricted Deque</a>
+<a href="#p7"><span>07</span>Output Restricted Deque</a>
+<a href="#p8"><span>08</span>Singly Linked List</a>
+<a href="#p9"><span>09</span>Circular Linked List</a>
+<a href="#p10"><span>10</span>Polynomial using Linked Lists</a>
+<a href="#p11"><span>11</span>Generalized Linked List</a>
+<a href="#p12"><span>12</span>Binary Tree Operations</a>
+<a href="#p13"><span>13</span>BST: Recursive Operations</a>
+<a href="#p14"><span>14</span>BST: Insert, Search, Delete</a>
+<a href="#p15"><span>15</span>Threaded Binary Tree</a>
+<a href="#p16"><span>16</span>Graph: BFS</a>
+<a href="#p17"><span>17</span>Graph: DFS</a>
+<a href="#p18"><span>18</span>Prim&#x27;s Algorithm (MST)</a>
+<a href="#p19"><span>19</span>Dijkstra&#x27;s Algorithm</a>
+    </div>
+  </nav>
+  <main>
+
+<section class="card" id="p1">
+  <div class="head"><span class="num">01</span><h2>Stack: Reverse, Parenthesis, Palindrome</h2></div>
+  <p class="stmt">Write a menu-driven program in C language to perform the following operations using stacks. 1. String Reverse. 2. Balancing Parenthesis 3. Palindrome checking of a String</p>
+  <div class="code">
+    <div class="bar"><span>01.c &middot; 109 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+void push(char c) {
+    if (top == MAX - 1) {
+        printf(&quot;Stack Overflow\n&quot;);
+        return;
+    }
+    stack[++top] = c;
+}
+
+char pop() {
+    if (top == -1)
+        return &#x27;\0&#x27;;
+    return stack[top--];
+}
+
+void reverseString(char str[]) {
+    int i;
+    top = -1;
+    for (i = 0; str[i] != &#x27;\0&#x27;; i++)
+        push(str[i]);
+    printf(&quot;Reversed string: &quot;);
+    while (top != -1)
+        printf(&quot;%c&quot;, pop());
+    printf(&quot;\n&quot;);
+}
+
+int isMatching(char open, char close) {
+    return (open == &#x27;(&#x27; &amp;&amp; close == &#x27;)&#x27;) ||
+           (open == &#x27;[&#x27; &amp;&amp; close == &#x27;]&#x27;) ||
+           (open == &#x27;{&#x27; &amp;&amp; close == &#x27;}&#x27;);
+}
+
+void checkParenthesis(char exp[]) {
+    int i;
+    top = -1;
+    for (i = 0; exp[i] != &#x27;\0&#x27;; i++) {
+        char c = exp[i];
+        if (c == &#x27;(&#x27; || c == &#x27;[&#x27; || c == &#x27;{&#x27;) {
+            push(c);
+        } else if (c == &#x27;)&#x27; || c == &#x27;]&#x27; || c == &#x27;}&#x27;) {
+            if (top == -1 || !isMatching(pop(), c)) {
+                printf(&quot;Expression is NOT balanced\n&quot;);
+                return;
+            }
+        }
+    }
+    if (top == -1)
+        printf(&quot;Expression is balanced\n&quot;);
+    else
+        printf(&quot;Expression is NOT balanced\n&quot;);
+}
+
+void checkPalindrome(char str[]) {
+    int i, len = strlen(str);
+    top = -1;
+    for (i = 0; i &lt; len; i++)
+        push(str[i]);
+    for (i = 0; i &lt; len; i++) {
+        if (str[i] != pop()) {
+            printf(&quot;\&quot;%s\&quot; is NOT a palindrome\n&quot;, str);
+            return;
+        }
+    }
+    printf(&quot;\&quot;%s\&quot; is a palindrome\n&quot;, str);
+}
+
+int main() {
+    int choice;
+    char str[MAX];
+
+    while (1) {
+        printf(&quot;\n--- STACK OPERATIONS ---\n&quot;);
+        printf(&quot;1. String Reverse\n&quot;);
+        printf(&quot;2. Balancing Parenthesis\n&quot;);
+        printf(&quot;3. Palindrome Check\n&quot;);
+        printf(&quot;4. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter string: &quot;);
+            scanf(&quot; %[^\n]&quot;, str);
+            reverseString(str);
+            break;
+        case 2:
+            printf(&quot;Enter expression: &quot;);
+            scanf(&quot; %[^\n]&quot;, str);
+            checkParenthesis(str);
+            break;
+        case 3:
+            printf(&quot;Enter string: &quot;);
+            scanf(&quot; %[^\n]&quot;, str);
+            checkPalindrome(str);
+            break;
+        case 4:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p2">
+  <div class="head"><span class="num">02</span><h2>Infix to Postfix</h2></div>
+  <p class="stmt">Write a menu-driven program for Expression conversion and evaluation using stack - Infix to Postfix Conversion</p>
+  <div class="code">
+    <div class="bar"><span>02.c &middot; 127 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+int valStack[MAX];
+int vtop = -1;
+
+void push(char c) { stack[++top] = c; }
+char pop() { return stack[top--]; }
+char peek() { return stack[top]; }
+
+void vpush(int v) { valStack[++vtop] = v; }
+int vpop() { return valStack[vtop--]; }
+
+int precedence(char op) {
+    switch (op) {
+    case &#x27;^&#x27;: return 3;
+    case &#x27;*&#x27;:
+    case &#x27;/&#x27;: return 2;
+    case &#x27;+&#x27;:
+    case &#x27;-&#x27;: return 1;
+    }
+    return 0;
+}
+
+int isOperator(char c) {
+    return c == &#x27;+&#x27; || c == &#x27;-&#x27; || c == &#x27;*&#x27; || c == &#x27;/&#x27; || c == &#x27;^&#x27;;
+}
+
+void infixToPostfix(char infix[], char postfix[]) {
+    int i, k = 0;
+    char c;
+    top = -1;
+
+    for (i = 0; infix[i] != &#x27;\0&#x27;; i++) {
+        c = infix[i];
+        if (c == &#x27; &#x27;)
+            continue;
+        if (isalnum(c)) {
+            postfix[k++] = c;
+        } else if (c == &#x27;(&#x27;) {
+            push(c);
+        } else if (c == &#x27;)&#x27;) {
+            while (top != -1 &amp;&amp; peek() != &#x27;(&#x27;)
+                postfix[k++] = pop();
+            pop(); /* remove &#x27;(&#x27; */
+        } else if (isOperator(c)) {
+            /* &#x27;^&#x27; is right associative */
+            while (top != -1 &amp;&amp; peek() != &#x27;(&#x27; &amp;&amp;
+                   (precedence(peek()) &gt; precedence(c) ||
+                    (precedence(peek()) == precedence(c) &amp;&amp; c != &#x27;^&#x27;)))
+                postfix[k++] = pop();
+            push(c);
+        }
+    }
+    while (top != -1)
+        postfix[k++] = pop();
+    postfix[k] = &#x27;\0&#x27;;
+}
+
+int power(int a, int b) {
+    int r = 1;
+    while (b-- &gt; 0)
+        r *= a;
+    return r;
+}
+
+int evaluatePostfix(char postfix[]) {
+    int i, a, b;
+    char c;
+    vtop = -1;
+
+    for (i = 0; postfix[i] != &#x27;\0&#x27;; i++) {
+        c = postfix[i];
+        if (isdigit(c)) {
+            vpush(c - &#x27;0&#x27;);
+        } else if (isOperator(c)) {
+            b = vpop();
+            a = vpop();
+            switch (c) {
+            case &#x27;+&#x27;: vpush(a + b); break;
+            case &#x27;-&#x27;: vpush(a - b); break;
+            case &#x27;*&#x27;: vpush(a * b); break;
+            case &#x27;/&#x27;: vpush(a / b); break;
+            case &#x27;^&#x27;: vpush(power(a, b)); break;
+            }
+        }
+    }
+    return vpop();
+}
+
+int main() {
+    int choice;
+    char infix[MAX], postfix[MAX];
+
+    while (1) {
+        printf(&quot;\n--- INFIX TO POSTFIX ---\n&quot;);
+        printf(&quot;1. Convert Infix to Postfix\n&quot;);
+        printf(&quot;2. Evaluate Postfix Expression\n&quot;);
+        printf(&quot;3. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter infix expression (e.g. a+b*(c-d)): &quot;);
+            scanf(&quot; %[^\n]&quot;, infix);
+            infixToPostfix(infix, postfix);
+            printf(&quot;Postfix expression: %s\n&quot;, postfix);
+            break;
+        case 2:
+            printf(&quot;Enter postfix expression with single digits (e.g. 23*5+): &quot;);
+            scanf(&quot; %[^\n]&quot;, postfix);
+            printf(&quot;Result = %d\n&quot;, evaluatePostfix(postfix));
+            break;
+        case 3:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p3">
+  <div class="head"><span class="num">03</span><h2>Infix to Prefix</h2></div>
+  <p class="stmt">Write a menu-driven program for Expression conversion and evaluation using stack - Infix to Prefix Conversion</p>
+  <div class="code">
+    <div class="bar"><span>03.c &middot; 150 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;string.h&gt;
+
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+int valStack[MAX];
+int vtop = -1;
+
+void push(char c) { stack[++top] = c; }
+char pop() { return stack[top--]; }
+char peek() { return stack[top]; }
+
+void vpush(int v) { valStack[++vtop] = v; }
+int vpop() { return valStack[vtop--]; }
+
+int precedence(char op) {
+    switch (op) {
+    case &#x27;^&#x27;: return 3;
+    case &#x27;*&#x27;:
+    case &#x27;/&#x27;: return 2;
+    case &#x27;+&#x27;:
+    case &#x27;-&#x27;: return 1;
+    }
+    return 0;
+}
+
+int isOperator(char c) {
+    return c == &#x27;+&#x27; || c == &#x27;-&#x27; || c == &#x27;*&#x27; || c == &#x27;/&#x27; || c == &#x27;^&#x27;;
+}
+
+void reverse(char s[]) {
+    int i, j;
+    char t;
+    for (i = 0, j = strlen(s) - 1; i &lt; j; i++, j--) {
+        t = s[i];
+        s[i] = s[j];
+        s[j] = t;
+    }
+}
+
+void infixToPrefix(char infix[], char prefix[]) {
+    char rev[MAX];
+    int i, k = 0;
+    char c;
+
+    /* Step 1: reverse the infix and swap brackets */
+    strcpy(rev, infix);
+    reverse(rev);
+    for (i = 0; rev[i] != &#x27;\0&#x27;; i++) {
+        if (rev[i] == &#x27;(&#x27;) rev[i] = &#x27;)&#x27;;
+        else if (rev[i] == &#x27;)&#x27;) rev[i] = &#x27;(&#x27;;
+    }
+
+    /* Step 2: convert to (modified) postfix */
+    top = -1;
+    for (i = 0; rev[i] != &#x27;\0&#x27;; i++) {
+        c = rev[i];
+        if (c == &#x27; &#x27;)
+            continue;
+        if (isalnum(c)) {
+            prefix[k++] = c;
+        } else if (c == &#x27;(&#x27;) {
+            push(c);
+        } else if (c == &#x27;)&#x27;) {
+            while (top != -1 &amp;&amp; peek() != &#x27;(&#x27;)
+                prefix[k++] = pop();
+            pop();
+        } else if (isOperator(c)) {
+            while (top != -1 &amp;&amp; peek() != &#x27;(&#x27; &amp;&amp;
+                   (precedence(peek()) &gt; precedence(c) ||
+                    (precedence(peek()) == precedence(c) &amp;&amp; c == &#x27;^&#x27;)))
+                prefix[k++] = pop();
+            push(c);
+        }
+    }
+    while (top != -1)
+        prefix[k++] = pop();
+    prefix[k] = &#x27;\0&#x27;;
+
+    /* Step 3: reverse the result */
+    reverse(prefix);
+}
+
+int power(int a, int b) {
+    int r = 1;
+    while (b-- &gt; 0)
+        r *= a;
+    return r;
+}
+
+int evaluatePrefix(char prefix[]) {
+    int i, a, b;
+    char c;
+    vtop = -1;
+
+    /* scan from right to left */
+    for (i = strlen(prefix) - 1; i &gt;= 0; i--) {
+        c = prefix[i];
+        if (isdigit(c)) {
+            vpush(c - &#x27;0&#x27;);
+        } else if (isOperator(c)) {
+            a = vpop();
+            b = vpop();
+            switch (c) {
+            case &#x27;+&#x27;: vpush(a + b); break;
+            case &#x27;-&#x27;: vpush(a - b); break;
+            case &#x27;*&#x27;: vpush(a * b); break;
+            case &#x27;/&#x27;: vpush(a / b); break;
+            case &#x27;^&#x27;: vpush(power(a, b)); break;
+            }
+        }
+    }
+    return vpop();
+}
+
+int main() {
+    int choice;
+    char infix[MAX], prefix[MAX];
+
+    while (1) {
+        printf(&quot;\n--- INFIX TO PREFIX ---\n&quot;);
+        printf(&quot;1. Convert Infix to Prefix\n&quot;);
+        printf(&quot;2. Evaluate Prefix Expression\n&quot;);
+        printf(&quot;3. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter infix expression (e.g. (a+b)*c): &quot;);
+            scanf(&quot; %[^\n]&quot;, infix);
+            infixToPrefix(infix, prefix);
+            printf(&quot;Prefix expression: %s\n&quot;, prefix);
+            break;
+        case 2:
+            printf(&quot;Enter prefix expression with single digits (e.g. +*235): &quot;);
+            scanf(&quot; %[^\n]&quot;, prefix);
+            printf(&quot;Result = %d\n&quot;, evaluatePrefix(prefix));
+            break;
+        case 3:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p4">
+  <div class="head"><span class="num">04</span><h2>Simple / Linear Queue</h2></div>
+  <p class="stmt">Write a C program that implements different types of queues and performs their primitive operations. The program should handle the following queue operations: a) Simple queue / Linear queue</p>
+  <div class="code">
+    <div class="bar"><span>04.c &middot; 81 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+int isFull() { return rear == MAX - 1; }
+int isEmpty() { return front == -1 || front &gt; rear; }
+
+void enqueue(int x) {
+    if (isFull()) {
+        printf(&quot;Queue Overflow\n&quot;);
+        return;
+    }
+    if (front == -1)
+        front = 0;
+    queue[++rear] = x;
+    printf(&quot;%d inserted\n&quot;, x);
+}
+
+void dequeue() {
+    if (isEmpty()) {
+        printf(&quot;Queue Underflow\n&quot;);
+        return;
+    }
+    printf(&quot;%d deleted\n&quot;, queue[front++]);
+    if (front &gt; rear)
+        front = rear = -1; /* reset when queue becomes empty */
+}
+
+void peek() {
+    if (isEmpty())
+        printf(&quot;Queue is empty\n&quot;);
+    else
+        printf(&quot;Front element: %d\n&quot;, queue[front]);
+}
+
+void display() {
+    int i;
+    if (isEmpty()) {
+        printf(&quot;Queue is empty\n&quot;);
+        return;
+    }
+    printf(&quot;Queue: &quot;);
+    for (i = front; i &lt;= rear; i++)
+        printf(&quot;%d &quot;, queue[i]);
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    int choice, x;
+
+    while (1) {
+        printf(&quot;\n--- LINEAR QUEUE ---\n&quot;);
+        printf(&quot;1. Enqueue\n2. Dequeue\n3. Peek\n4. Display\n5. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            enqueue(x);
+            break;
+        case 2:
+            dequeue();
+            break;
+        case 3:
+            peek();
+            break;
+        case 4:
+            display();
+            break;
+        case 5:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p5">
+  <div class="head"><span class="num">05</span><h2>Circular Queue</h2></div>
+  <p class="stmt">Write a C program that implements Circular Queue (Addq, Delq, Display) and performs their primitive operations.</p>
+  <div class="code">
+    <div class="bar"><span>05.c &middot; 79 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 5
+
+int cq[MAX];
+int front = -1, rear = -1;
+
+int isFull() { return (rear + 1) % MAX == front; }
+int isEmpty() { return front == -1; }
+
+void addq(int x) {
+    if (isFull()) {
+        printf(&quot;Circular Queue is FULL\n&quot;);
+        return;
+    }
+    if (isEmpty())
+        front = 0;
+    rear = (rear + 1) % MAX;
+    cq[rear] = x;
+    printf(&quot;%d inserted\n&quot;, x);
+}
+
+void delq() {
+    if (isEmpty()) {
+        printf(&quot;Circular Queue is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;%d deleted\n&quot;, cq[front]);
+    if (front == rear)
+        front = rear = -1; /* only one element was present */
+    else
+        front = (front + 1) % MAX;
+}
+
+void display() {
+    int i;
+    if (isEmpty()) {
+        printf(&quot;Circular Queue is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;Queue: &quot;);
+    i = front;
+    while (1) {
+        printf(&quot;%d &quot;, cq[i]);
+        if (i == rear)
+            break;
+        i = (i + 1) % MAX;
+    }
+    printf(&quot;\n(front = %d, rear = %d)\n&quot;, front, rear);
+}
+
+int main() {
+    int choice, x;
+
+    while (1) {
+        printf(&quot;\n--- CIRCULAR QUEUE ---\n&quot;);
+        printf(&quot;1. Addq\n2. Delq\n3. Display\n4. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            addq(x);
+            break;
+        case 2:
+            delq();
+            break;
+        case 3:
+            display();
+            break;
+        case 4:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p6">
+  <div class="head"><span class="num">06</span><h2>Input Restricted Deque</h2></div>
+  <p class="stmt">Write a C program that implements Double ended queue (Input restricted queue) and performs their primitive operations.</p>
+  <div class="code">
+    <div class="bar"><span>06.c &middot; 103 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>/* Input Restricted Deque:
+   Insertion only at REAR, deletion at both FRONT and REAR */
+#include &lt;stdio.h&gt;
+
+#define MAX 5
+
+int dq[MAX];
+int front = -1, rear = -1;
+
+int isFull() { return (front == 0 &amp;&amp; rear == MAX - 1) || front == rear + 1; }
+int isEmpty() { return front == -1; }
+
+void insertRear(int x) {
+    if (isFull()) {
+        printf(&quot;Deque is FULL\n&quot;);
+        return;
+    }
+    if (isEmpty())
+        front = rear = 0;
+    else if (rear == MAX - 1)
+        rear = 0;
+    else
+        rear++;
+    dq[rear] = x;
+    printf(&quot;%d inserted at rear\n&quot;, x);
+}
+
+void deleteFront() {
+    if (isEmpty()) {
+        printf(&quot;Deque is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;%d deleted from front\n&quot;, dq[front]);
+    if (front == rear)
+        front = rear = -1;
+    else if (front == MAX - 1)
+        front = 0;
+    else
+        front++;
+}
+
+void deleteRear() {
+    if (isEmpty()) {
+        printf(&quot;Deque is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;%d deleted from rear\n&quot;, dq[rear]);
+    if (front == rear)
+        front = rear = -1;
+    else if (rear == 0)
+        rear = MAX - 1;
+    else
+        rear--;
+}
+
+void display() {
+    int i;
+    if (isEmpty()) {
+        printf(&quot;Deque is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;Deque: &quot;);
+    i = front;
+    while (1) {
+        printf(&quot;%d &quot;, dq[i]);
+        if (i == rear)
+            break;
+        i = (i + 1) % MAX;
+    }
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    int choice, x;
+
+    while (1) {
+        printf(&quot;\n--- INPUT RESTRICTED DEQUE ---\n&quot;);
+        printf(&quot;1. Insert at Rear\n2. Delete from Front\n3. Delete from Rear\n4. Display\n5. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertRear(x);
+            break;
+        case 2:
+            deleteFront();
+            break;
+        case 3:
+            deleteRear();
+            break;
+        case 4:
+            display();
+            break;
+        case 5:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p7">
+  <div class="head"><span class="num">07</span><h2>Output Restricted Deque</h2></div>
+  <p class="stmt">Write a C program that implements Double ended queue (Output restricted queue) and performs their primitive operations.</p>
+  <div class="code">
+    <div class="bar"><span>07.c &middot; 106 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>/* Output Restricted Deque:
+   Deletion only from FRONT, insertion at both FRONT and REAR */
+#include &lt;stdio.h&gt;
+
+#define MAX 5
+
+int dq[MAX];
+int front = -1, rear = -1;
+
+int isFull() { return (front == 0 &amp;&amp; rear == MAX - 1) || front == rear + 1; }
+int isEmpty() { return front == -1; }
+
+void insertRear(int x) {
+    if (isFull()) {
+        printf(&quot;Deque is FULL\n&quot;);
+        return;
+    }
+    if (isEmpty())
+        front = rear = 0;
+    else if (rear == MAX - 1)
+        rear = 0;
+    else
+        rear++;
+    dq[rear] = x;
+    printf(&quot;%d inserted at rear\n&quot;, x);
+}
+
+void insertFront(int x) {
+    if (isFull()) {
+        printf(&quot;Deque is FULL\n&quot;);
+        return;
+    }
+    if (isEmpty())
+        front = rear = 0;
+    else if (front == 0)
+        front = MAX - 1;
+    else
+        front--;
+    dq[front] = x;
+    printf(&quot;%d inserted at front\n&quot;, x);
+}
+
+void deleteFront() {
+    if (isEmpty()) {
+        printf(&quot;Deque is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;%d deleted from front\n&quot;, dq[front]);
+    if (front == rear)
+        front = rear = -1;
+    else if (front == MAX - 1)
+        front = 0;
+    else
+        front++;
+}
+
+void display() {
+    int i;
+    if (isEmpty()) {
+        printf(&quot;Deque is EMPTY\n&quot;);
+        return;
+    }
+    printf(&quot;Deque: &quot;);
+    i = front;
+    while (1) {
+        printf(&quot;%d &quot;, dq[i]);
+        if (i == rear)
+            break;
+        i = (i + 1) % MAX;
+    }
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    int choice, x;
+
+    while (1) {
+        printf(&quot;\n--- OUTPUT RESTRICTED DEQUE ---\n&quot;);
+        printf(&quot;1. Insert at Front\n2. Insert at Rear\n3. Delete from Front\n4. Display\n5. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertFront(x);
+            break;
+        case 2:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertRear(x);
+            break;
+        case 3:
+            deleteFront();
+            break;
+        case 4:
+            display();
+            break;
+        case 5:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p8">
+  <div class="head"><span class="num">08</span><h2>Singly Linked List</h2></div>
+  <p class="stmt">Write a C program to implement Singly Linked List</p>
+  <div class="code">
+    <div class="bar"><span>08.c &middot; 163 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+struct node *createNode(int x) {
+    struct node *n = (struct node *)malloc(sizeof(struct node));
+    n-&gt;data = x;
+    n-&gt;next = NULL;
+    return n;
+}
+
+void insertBeginning(int x) {
+    struct node *n = createNode(x);
+    n-&gt;next = head;
+    head = n;
+}
+
+void insertEnd(int x) {
+    struct node *n = createNode(x), *t;
+    if (head == NULL) {
+        head = n;
+        return;
+    }
+    t = head;
+    while (t-&gt;next != NULL)
+        t = t-&gt;next;
+    t-&gt;next = n;
+}
+
+void insertAtPosition(int x, int pos) {
+    struct node *n, *t;
+    int i;
+    if (pos &lt;= 1) {
+        insertBeginning(x);
+        return;
+    }
+    t = head;
+    for (i = 1; i &lt; pos - 1 &amp;&amp; t != NULL; i++)
+        t = t-&gt;next;
+    if (t == NULL) {
+        printf(&quot;Invalid position\n&quot;);
+        return;
+    }
+    n = createNode(x);
+    n-&gt;next = t-&gt;next;
+    t-&gt;next = n;
+}
+
+void deleteNode(int key) {
+    struct node *t = head, *prev = NULL;
+    while (t != NULL &amp;&amp; t-&gt;data != key) {
+        prev = t;
+        t = t-&gt;next;
+    }
+    if (t == NULL) {
+        printf(&quot;%d not found\n&quot;, key);
+        return;
+    }
+    if (prev == NULL)
+        head = t-&gt;next;
+    else
+        prev-&gt;next = t-&gt;next;
+    free(t);
+    printf(&quot;%d deleted\n&quot;, key);
+}
+
+void search(int key) {
+    struct node *t = head;
+    int pos = 1;
+    while (t != NULL) {
+        if (t-&gt;data == key) {
+            printf(&quot;%d found at position %d\n&quot;, key, pos);
+            return;
+        }
+        t = t-&gt;next;
+        pos++;
+    }
+    printf(&quot;%d not found\n&quot;, key);
+}
+
+void reverse() {
+    struct node *prev = NULL, *cur = head, *next;
+    while (cur != NULL) {
+        next = cur-&gt;next;
+        cur-&gt;next = prev;
+        prev = cur;
+        cur = next;
+    }
+    head = prev;
+    printf(&quot;List reversed\n&quot;);
+}
+
+void display() {
+    struct node *t = head;
+    int count = 0;
+    if (head == NULL) {
+        printf(&quot;List is empty\n&quot;);
+        return;
+    }
+    printf(&quot;List: &quot;);
+    while (t != NULL) {
+        printf(&quot;%d -&gt; &quot;, t-&gt;data);
+        t = t-&gt;next;
+        count++;
+    }
+    printf(&quot;NULL\nNumber of nodes: %d\n&quot;, count);
+}
+
+int main() {
+    int choice, x, pos;
+
+    while (1) {
+        printf(&quot;\n--- SINGLY LINKED LIST ---\n&quot;);
+        printf(&quot;1. Insert at Beginning\n2. Insert at End\n3. Insert at Position\n&quot;);
+        printf(&quot;4. Delete\n5. Search\n6. Reverse\n7. Display\n8. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertBeginning(x);
+            break;
+        case 2:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertEnd(x);
+            break;
+        case 3:
+            printf(&quot;Enter element and position: &quot;);
+            scanf(&quot;%d %d&quot;, &amp;x, &amp;pos);
+            insertAtPosition(x, pos);
+            break;
+        case 4:
+            printf(&quot;Enter element to delete: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            deleteNode(x);
+            break;
+        case 5:
+            printf(&quot;Enter element to search: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            search(x);
+            break;
+        case 6:
+            reverse();
+            break;
+        case 7:
+            display();
+            break;
+        case 8:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p9">
+  <div class="head"><span class="num">09</span><h2>Circular Linked List</h2></div>
+  <p class="stmt">Write a C program to implement Circular Linked List</p>
+  <div class="code">
+    <div class="bar"><span>09.c &middot; 176 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+struct node *last = NULL; /* last-&gt;next is the first node */
+
+struct node *createNode(int x) {
+    struct node *n = (struct node *)malloc(sizeof(struct node));
+    n-&gt;data = x;
+    n-&gt;next = NULL;
+    return n;
+}
+
+void insertBeginning(int x) {
+    struct node *n = createNode(x);
+    if (last == NULL) {
+        last = n;
+        last-&gt;next = last;
+    } else {
+        n-&gt;next = last-&gt;next;
+        last-&gt;next = n;
+    }
+}
+
+void insertEnd(int x) {
+    insertBeginning(x);
+    last = last-&gt;next; /* new node becomes last */
+}
+
+void deleteBeginning() {
+    struct node *first;
+    if (last == NULL) {
+        printf(&quot;List is empty\n&quot;);
+        return;
+    }
+    first = last-&gt;next;
+    printf(&quot;%d deleted\n&quot;, first-&gt;data);
+    if (first == last)
+        last = NULL;
+    else
+        last-&gt;next = first-&gt;next;
+    free(first);
+}
+
+void deleteEnd() {
+    struct node *t;
+    if (last == NULL) {
+        printf(&quot;List is empty\n&quot;);
+        return;
+    }
+    printf(&quot;%d deleted\n&quot;, last-&gt;data);
+    if (last-&gt;next == last) {
+        free(last);
+        last = NULL;
+        return;
+    }
+    t = last-&gt;next;
+    while (t-&gt;next != last)
+        t = t-&gt;next;
+    t-&gt;next = last-&gt;next;
+    free(last);
+    last = t;
+}
+
+void deleteKey(int key) {
+    struct node *cur, *prev;
+    if (last == NULL) {
+        printf(&quot;List is empty\n&quot;);
+        return;
+    }
+    prev = last;
+    cur = last-&gt;next;
+    do {
+        if (cur-&gt;data == key) {
+            if (cur == prev) { /* single node */
+                last = NULL;
+            } else {
+                prev-&gt;next = cur-&gt;next;
+                if (cur == last)
+                    last = prev;
+            }
+            free(cur);
+            printf(&quot;%d deleted\n&quot;, key);
+            return;
+        }
+        prev = cur;
+        cur = cur-&gt;next;
+    } while (cur != last-&gt;next);
+    printf(&quot;%d not found\n&quot;, key);
+}
+
+void search(int key) {
+    struct node *t;
+    int pos = 1;
+    if (last == NULL) {
+        printf(&quot;List is empty\n&quot;);
+        return;
+    }
+    t = last-&gt;next;
+    do {
+        if (t-&gt;data == key) {
+            printf(&quot;%d found at position %d\n&quot;, key, pos);
+            return;
+        }
+        t = t-&gt;next;
+        pos++;
+    } while (t != last-&gt;next);
+    printf(&quot;%d not found\n&quot;, key);
+}
+
+void display() {
+    struct node *t;
+    if (last == NULL) {
+        printf(&quot;List is empty\n&quot;);
+        return;
+    }
+    t = last-&gt;next;
+    printf(&quot;List: &quot;);
+    do {
+        printf(&quot;%d -&gt; &quot;, t-&gt;data);
+        t = t-&gt;next;
+    } while (t != last-&gt;next);
+    printf(&quot;(back to %d)\n&quot;, last-&gt;next-&gt;data);
+}
+
+int main() {
+    int choice, x;
+
+    while (1) {
+        printf(&quot;\n--- CIRCULAR LINKED LIST ---\n&quot;);
+        printf(&quot;1. Insert at Beginning\n2. Insert at End\n3. Delete from Beginning\n&quot;);
+        printf(&quot;4. Delete from End\n5. Delete a Value\n6. Search\n7. Display\n8. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertBeginning(x);
+            break;
+        case 2:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insertEnd(x);
+            break;
+        case 3:
+            deleteBeginning();
+            break;
+        case 4:
+            deleteEnd();
+            break;
+        case 5:
+            printf(&quot;Enter value to delete: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            deleteKey(x);
+            break;
+        case 6:
+            printf(&quot;Enter value to search: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            search(x);
+            break;
+        case 7:
+            display();
+            break;
+        case 8:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p10">
+  <div class="head"><span class="num">10</span><h2>Polynomial using Linked Lists</h2></div>
+  <p class="stmt">Write a C program to perform operations on polynomials using different types of linked lists: a) Single Variable Polynomial (Singly and Doubly Linked List): Accept, display, and perform addition of two polynomials.</p>
+  <div class="code">
+    <div class="bar"><span>10.c &middot; 240 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* ---------- Singly Linked List polynomial ---------- */
+struct snode {
+    int coef, exp;
+    struct snode *next;
+};
+
+/* insert term in descending order of exponent, combining like terms */
+struct snode *sInsert(struct snode *head, int coef, int exp) {
+    struct snode *n, *t, *prev = NULL;
+    if (coef == 0)
+        return head;
+    t = head;
+    while (t != NULL &amp;&amp; t-&gt;exp &gt; exp) {
+        prev = t;
+        t = t-&gt;next;
+    }
+    if (t != NULL &amp;&amp; t-&gt;exp == exp) {
+        t-&gt;coef += coef;
+        return head;
+    }
+    n = (struct snode *)malloc(sizeof(struct snode));
+    n-&gt;coef = coef;
+    n-&gt;exp = exp;
+    n-&gt;next = t;
+    if (prev == NULL)
+        return n;
+    prev-&gt;next = n;
+    return head;
+}
+
+struct snode *sAccept() {
+    struct snode *head = NULL;
+    int n, i, c, e;
+    printf(&quot;Enter number of terms: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf(&quot;Term %d - coefficient and exponent: &quot;, i + 1);
+        scanf(&quot;%d %d&quot;, &amp;c, &amp;e);
+        head = sInsert(head, c, e);
+    }
+    return head;
+}
+
+void sDisplay(struct snode *head) {
+    int first = 1;
+    if (head == NULL) {
+        printf(&quot;0\n&quot;);
+        return;
+    }
+    while (head != NULL) {
+        if (head-&gt;coef != 0) {
+            if (!first &amp;&amp; head-&gt;coef &gt; 0)
+                printf(&quot; + &quot;);
+            else if (head-&gt;coef &lt; 0)
+                printf(&quot; - &quot;);
+            printf(&quot;%d&quot;, abs(head-&gt;coef));
+            if (head-&gt;exp &gt; 1)
+                printf(&quot;x^%d&quot;, head-&gt;exp);
+            else if (head-&gt;exp == 1)
+                printf(&quot;x&quot;);
+            first = 0;
+        }
+        head = head-&gt;next;
+    }
+    printf(&quot;\n&quot;);
+}
+
+struct snode *sAdd(struct snode *p1, struct snode *p2) {
+    struct snode *res = NULL;
+    while (p1 != NULL &amp;&amp; p2 != NULL) {
+        if (p1-&gt;exp &gt; p2-&gt;exp) {
+            res = sInsert(res, p1-&gt;coef, p1-&gt;exp);
+            p1 = p1-&gt;next;
+        } else if (p1-&gt;exp &lt; p2-&gt;exp) {
+            res = sInsert(res, p2-&gt;coef, p2-&gt;exp);
+            p2 = p2-&gt;next;
+        } else {
+            res = sInsert(res, p1-&gt;coef + p2-&gt;coef, p1-&gt;exp);
+            p1 = p1-&gt;next;
+            p2 = p2-&gt;next;
+        }
+    }
+    for (; p1 != NULL; p1 = p1-&gt;next)
+        res = sInsert(res, p1-&gt;coef, p1-&gt;exp);
+    for (; p2 != NULL; p2 = p2-&gt;next)
+        res = sInsert(res, p2-&gt;coef, p2-&gt;exp);
+    return res;
+}
+
+/* ---------- Doubly Linked List polynomial ---------- */
+struct dnode {
+    int coef, exp;
+    struct dnode *prev, *next;
+};
+
+struct dnode *dInsert(struct dnode *head, int coef, int exp) {
+    struct dnode *n, *t, *p = NULL;
+    if (coef == 0)
+        return head;
+    t = head;
+    while (t != NULL &amp;&amp; t-&gt;exp &gt; exp) {
+        p = t;
+        t = t-&gt;next;
+    }
+    if (t != NULL &amp;&amp; t-&gt;exp == exp) {
+        t-&gt;coef += coef;
+        return head;
+    }
+    n = (struct dnode *)malloc(sizeof(struct dnode));
+    n-&gt;coef = coef;
+    n-&gt;exp = exp;
+    n-&gt;next = t;
+    n-&gt;prev = p;
+    if (t != NULL)
+        t-&gt;prev = n;
+    if (p == NULL)
+        return n;
+    p-&gt;next = n;
+    return head;
+}
+
+struct dnode *dAccept() {
+    struct dnode *head = NULL;
+    int n, i, c, e;
+    printf(&quot;Enter number of terms: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf(&quot;Term %d - coefficient and exponent: &quot;, i + 1);
+        scanf(&quot;%d %d&quot;, &amp;c, &amp;e);
+        head = dInsert(head, c, e);
+    }
+    return head;
+}
+
+void dDisplay(struct dnode *head) {
+    int first = 1;
+    if (head == NULL) {
+        printf(&quot;0\n&quot;);
+        return;
+    }
+    while (head != NULL) {
+        if (head-&gt;coef != 0) {
+            if (!first &amp;&amp; head-&gt;coef &gt; 0)
+                printf(&quot; + &quot;);
+            else if (head-&gt;coef &lt; 0)
+                printf(&quot; - &quot;);
+            printf(&quot;%d&quot;, abs(head-&gt;coef));
+            if (head-&gt;exp &gt; 1)
+                printf(&quot;x^%d&quot;, head-&gt;exp);
+            else if (head-&gt;exp == 1)
+                printf(&quot;x&quot;);
+            first = 0;
+        }
+        head = head-&gt;next;
+    }
+    printf(&quot;\n&quot;);
+}
+
+struct dnode *dAdd(struct dnode *p1, struct dnode *p2) {
+    struct dnode *res = NULL;
+    while (p1 != NULL &amp;&amp; p2 != NULL) {
+        if (p1-&gt;exp &gt; p2-&gt;exp) {
+            res = dInsert(res, p1-&gt;coef, p1-&gt;exp);
+            p1 = p1-&gt;next;
+        } else if (p1-&gt;exp &lt; p2-&gt;exp) {
+            res = dInsert(res, p2-&gt;coef, p2-&gt;exp);
+            p2 = p2-&gt;next;
+        } else {
+            res = dInsert(res, p1-&gt;coef + p2-&gt;coef, p1-&gt;exp);
+            p1 = p1-&gt;next;
+            p2 = p2-&gt;next;
+        }
+    }
+    for (; p1 != NULL; p1 = p1-&gt;next)
+        res = dInsert(res, p1-&gt;coef, p1-&gt;exp);
+    for (; p2 != NULL; p2 = p2-&gt;next)
+        res = dInsert(res, p2-&gt;coef, p2-&gt;exp);
+    return res;
+}
+
+int main() {
+    int choice;
+    struct snode *s1 = NULL, *s2 = NULL, *s3;
+    struct dnode *d1 = NULL, *d2 = NULL, *d3;
+
+    while (1) {
+        printf(&quot;\n--- POLYNOMIAL OPERATIONS ---\n&quot;);
+        printf(&quot;Singly Linked List:\n&quot;);
+        printf(&quot;  1. Accept two polynomials\n  2. Display\n  3. Add\n&quot;);
+        printf(&quot;Doubly Linked List:\n&quot;);
+        printf(&quot;  4. Accept two polynomials\n  5. Display\n  6. Add\n&quot;);
+        printf(&quot;7. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Polynomial 1:\n&quot;);
+            s1 = sAccept();
+            printf(&quot;Polynomial 2:\n&quot;);
+            s2 = sAccept();
+            break;
+        case 2:
+            printf(&quot;P1 = &quot;);
+            sDisplay(s1);
+            printf(&quot;P2 = &quot;);
+            sDisplay(s2);
+            break;
+        case 3:
+            s3 = sAdd(s1, s2);
+            printf(&quot;P1 + P2 = &quot;);
+            sDisplay(s3);
+            break;
+        case 4:
+            printf(&quot;Polynomial 1:\n&quot;);
+            d1 = dAccept();
+            printf(&quot;Polynomial 2:\n&quot;);
+            d2 = dAccept();
+            break;
+        case 5:
+            printf(&quot;P1 = &quot;);
+            dDisplay(d1);
+            printf(&quot;P2 = &quot;);
+            dDisplay(d2);
+            break;
+        case 6:
+            d3 = dAdd(d1, d2);
+            printf(&quot;P1 + P2 = &quot;);
+            dDisplay(d3);
+            break;
+        case 7:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p11">
+  <div class="head"><span class="num">11</span><h2>Generalized Linked List</h2></div>
+  <p class="stmt">Write a C/C++ Program to perform operations on Generalized Linked Lists.</p>
+  <div class="code">
+    <div class="bar"><span>11.c &middot; 204 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>/* Generalized Linked List
+   Input format example: (a,(b,c),d,(e,(f)))
+   Atoms are single characters. */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct gnode {
+    int tag; /* 0 = atom, 1 = sublist */
+    union {
+        char atom;
+        struct gnode *down;
+    } u;
+    struct gnode *next;
+};
+
+struct gnode *newNode(int tag) {
+    struct gnode *n = (struct gnode *)malloc(sizeof(struct gnode));
+    n-&gt;tag = tag;
+    n-&gt;u.down = NULL;
+    n-&gt;next = NULL;
+    return n;
+}
+
+/* s[*i] must be &#x27;(&#x27; when called */
+struct gnode *parse(char s[], int *i) {
+    struct gnode *head = NULL, *tail = NULL, *n;
+    (*i)++; /* skip &#x27;(&#x27; */
+    while (s[*i] != &#x27;)&#x27; &amp;&amp; s[*i] != &#x27;\0&#x27;) {
+        if (s[*i] == &#x27;,&#x27; || s[*i] == &#x27; &#x27;) {
+            (*i)++;
+            continue;
+        }
+        if (s[*i] == &#x27;(&#x27;) {
+            n = newNode(1);
+            n-&gt;u.down = parse(s, i);
+        } else {
+            n = newNode(0);
+            n-&gt;u.atom = s[*i];
+            (*i)++;
+        }
+        if (head == NULL)
+            head = tail = n;
+        else {
+            tail-&gt;next = n;
+            tail = n;
+        }
+    }
+    if (s[*i] == &#x27;)&#x27;)
+        (*i)++; /* skip &#x27;)&#x27; */
+    return head;
+}
+
+void display(struct gnode *list) {
+    printf(&quot;(&quot;);
+    while (list != NULL) {
+        if (list-&gt;tag == 0)
+            printf(&quot;%c&quot;, list-&gt;u.atom);
+        else
+            display(list-&gt;u.down);
+        if (list-&gt;next != NULL)
+            printf(&quot;,&quot;);
+        list = list-&gt;next;
+    }
+    printf(&quot;)&quot;);
+}
+
+int depth(struct gnode *list) {
+    int max = 0, d;
+    while (list != NULL) {
+        if (list-&gt;tag == 1) {
+            d = depth(list-&gt;u.down);
+            if (d &gt; max)
+                max = d;
+        }
+        list = list-&gt;next;
+    }
+    return max + 1;
+}
+
+int countAtoms(struct gnode *list) {
+    int c = 0;
+    while (list != NULL) {
+        if (list-&gt;tag == 0)
+            c++;
+        else
+            c += countAtoms(list-&gt;u.down);
+        list = list-&gt;next;
+    }
+    return c;
+}
+
+int length(struct gnode *list) { /* top-level elements */
+    int c = 0;
+    while (list != NULL) {
+        c++;
+        list = list-&gt;next;
+    }
+    return c;
+}
+
+struct gnode *copy(struct gnode *list) {
+    struct gnode *n;
+    if (list == NULL)
+        return NULL;
+    n = newNode(list-&gt;tag);
+    if (list-&gt;tag == 0)
+        n-&gt;u.atom = list-&gt;u.atom;
+    else
+        n-&gt;u.down = copy(list-&gt;u.down);
+    n-&gt;next = copy(list-&gt;next);
+    return n;
+}
+
+int equal(struct gnode *a, struct gnode *b) {
+    while (a != NULL &amp;&amp; b != NULL) {
+        if (a-&gt;tag != b-&gt;tag)
+            return 0;
+        if (a-&gt;tag == 0 &amp;&amp; a-&gt;u.atom != b-&gt;u.atom)
+            return 0;
+        if (a-&gt;tag == 1 &amp;&amp; !equal(a-&gt;u.down, b-&gt;u.down))
+            return 0;
+        a = a-&gt;next;
+        b = b-&gt;next;
+    }
+    return a == NULL &amp;&amp; b == NULL;
+}
+
+int search(struct gnode *list, char key) {
+    while (list != NULL) {
+        if (list-&gt;tag == 0 &amp;&amp; list-&gt;u.atom == key)
+            return 1;
+        if (list-&gt;tag == 1 &amp;&amp; search(list-&gt;u.down, key))
+            return 1;
+        list = list-&gt;next;
+    }
+    return 0;
+}
+
+struct gnode *readList() {
+    char s[200];
+    int i = 0;
+    printf(&quot;Enter GLL (e.g. (a,(b,c),d)): &quot;);
+    scanf(&quot; %[^\n]&quot;, s);
+    while (s[i] == &#x27; &#x27;)
+        i++;
+    if (s[i] != &#x27;(&#x27;) {
+        printf(&quot;List must start with &#x27;(&#x27;\n&quot;);
+        return NULL;
+    }
+    return parse(s, &amp;i);
+}
+
+int main() {
+    int choice;
+    char key;
+    struct gnode *L1 = NULL, *L2 = NULL, *C;
+
+    while (1) {
+        printf(&quot;\n--- GENERALIZED LINKED LIST ---\n&quot;);
+        printf(&quot;1. Create List\n2. Display\n3. Depth\n4. Length (top level)\n&quot;);
+        printf(&quot;5. Count Atoms\n6. Search Atom\n7. Copy List\n8. Check Equality with another list\n9. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            L1 = readList();
+            break;
+        case 2:
+            display(L1);
+            printf(&quot;\n&quot;);
+            break;
+        case 3:
+            printf(&quot;Depth = %d\n&quot;, depth(L1));
+            break;
+        case 4:
+            printf(&quot;Length = %d\n&quot;, length(L1));
+            break;
+        case 5:
+            printf(&quot;Number of atoms = %d\n&quot;, countAtoms(L1));
+            break;
+        case 6:
+            printf(&quot;Enter atom to search: &quot;);
+            scanf(&quot; %c&quot;, &amp;key);
+            printf(search(L1, key) ? &quot;Found\n&quot; : &quot;Not found\n&quot;);
+            break;
+        case 7:
+            C = copy(L1);
+            printf(&quot;Copied list: &quot;);
+            display(C);
+            printf(&quot;\n&quot;);
+            break;
+        case 8:
+            printf(&quot;Second list - &quot;);
+            L2 = readList();
+            printf(equal(L1, L2) ? &quot;Lists are EQUAL\n&quot; : &quot;Lists are NOT equal\n&quot;);
+            break;
+        case 9:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p12">
+  <div class="head"><span class="num">12</span><h2>Binary Tree Operations</h2></div>
+  <p class="stmt">Binary Tree Operations: Write a menu-driven program to create a Binary Tree and perform the following recursive operations on it. a) Preorder traversal b) Inorder Traversal c) Postorder Traversal d) Display mirror image of a tree without creating new tree e) Display height of a tree f) Display a tree level-wise g) Display the leaf nodes of a tree h) Equality of two trees.</p>
+  <div class="code">
+    <div class="bar"><span>12.c &middot; 160 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+/* Recursively create a binary tree. Enter -1 for no node. */
+struct node *create() {
+    int x;
+    struct node *n;
+    scanf(&quot;%d&quot;, &amp;x);
+    if (x == -1)
+        return NULL;
+    n = (struct node *)malloc(sizeof(struct node));
+    n-&gt;data = x;
+    printf(&quot;Enter left child of %d (-1 for none): &quot;, x);
+    n-&gt;left = create();
+    printf(&quot;Enter right child of %d (-1 for none): &quot;, x);
+    n-&gt;right = create();
+    return n;
+}
+
+void preorder(struct node *r) {
+    if (r == NULL) return;
+    printf(&quot;%d &quot;, r-&gt;data);
+    preorder(r-&gt;left);
+    preorder(r-&gt;right);
+}
+
+void inorder(struct node *r) {
+    if (r == NULL) return;
+    inorder(r-&gt;left);
+    printf(&quot;%d &quot;, r-&gt;data);
+    inorder(r-&gt;right);
+}
+
+void postorder(struct node *r) {
+    if (r == NULL) return;
+    postorder(r-&gt;left);
+    postorder(r-&gt;right);
+    printf(&quot;%d &quot;, r-&gt;data);
+}
+
+/* swaps children in place - no new tree is created */
+void mirror(struct node *r) {
+    struct node *t;
+    if (r == NULL) return;
+    t = r-&gt;left;
+    r-&gt;left = r-&gt;right;
+    r-&gt;right = t;
+    mirror(r-&gt;left);
+    mirror(r-&gt;right);
+}
+
+int height(struct node *r) {
+    int lh, rh;
+    if (r == NULL) return 0;
+    lh = height(r-&gt;left);
+    rh = height(r-&gt;right);
+    return (lh &gt; rh ? lh : rh) + 1;
+}
+
+void printLevel(struct node *r, int level) {
+    if (r == NULL) return;
+    if (level == 1)
+        printf(&quot;%d &quot;, r-&gt;data);
+    else {
+        printLevel(r-&gt;left, level - 1);
+        printLevel(r-&gt;right, level - 1);
+    }
+}
+
+void levelWise(struct node *r) {
+    int i, h = height(r);
+    for (i = 1; i &lt;= h; i++) {
+        printf(&quot;Level %d: &quot;, i - 1);
+        printLevel(r, i);
+        printf(&quot;\n&quot;);
+    }
+}
+
+void leafNodes(struct node *r) {
+    if (r == NULL) return;
+    if (r-&gt;left == NULL &amp;&amp; r-&gt;right == NULL)
+        printf(&quot;%d &quot;, r-&gt;data);
+    leafNodes(r-&gt;left);
+    leafNodes(r-&gt;right);
+}
+
+int isEqual(struct node *a, struct node *b) {
+    if (a == NULL &amp;&amp; b == NULL) return 1;
+    if (a == NULL || b == NULL) return 0;
+    return a-&gt;data == b-&gt;data &amp;&amp;
+           isEqual(a-&gt;left, b-&gt;left) &amp;&amp;
+           isEqual(a-&gt;right, b-&gt;right);
+}
+
+int main() {
+    struct node *root = NULL, *root2 = NULL;
+    int choice;
+
+    while (1) {
+        printf(&quot;\n--- BINARY TREE ---\n&quot;);
+        printf(&quot;1. Create Tree\n2. Preorder\n3. Inorder\n4. Postorder\n&quot;);
+        printf(&quot;5. Mirror Image\n6. Height\n7. Level-wise Display\n&quot;);
+        printf(&quot;8. Leaf Nodes\n9. Equality of Two Trees\n10. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter root (-1 for none): &quot;);
+            root = create();
+            break;
+        case 2:
+            printf(&quot;Preorder: &quot;);
+            preorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 3:
+            printf(&quot;Inorder: &quot;);
+            inorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 4:
+            printf(&quot;Postorder: &quot;);
+            postorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 5:
+            mirror(root);
+            printf(&quot;Mirror image (level-wise):\n&quot;);
+            levelWise(root);
+            mirror(root); /* restore original tree */
+            break;
+        case 6:
+            printf(&quot;Height = %d\n&quot;, height(root));
+            break;
+        case 7:
+            levelWise(root);
+            break;
+        case 8:
+            printf(&quot;Leaf nodes: &quot;);
+            leafNodes(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 9:
+            printf(&quot;Create second tree - enter root (-1 for none): &quot;);
+            root2 = create();
+            printf(isEqual(root, root2) ? &quot;Trees are EQUAL\n&quot; : &quot;Trees are NOT equal\n&quot;);
+            break;
+        case 10:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p13">
+  <div class="head"><span class="num">13</span><h2>BST: Recursive Operations</h2></div>
+  <p class="stmt">Write a menu-driven program to create a Binary Search Tree and perform the following recursive operations on it. a) Preorder traversal b) Inorder Traversal c) Postorder Traversal d) Display mirror image of a tree without creating new tree e) Display height of a tree f) Display a tree level-wise g) Display the leaf nodes of a tree h) Equality of two trees.</p>
+  <div class="code">
+    <div class="bar"><span>13.c &middot; 168 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+struct node *insert(struct node *r, int x) {
+    if (r == NULL) {
+        r = (struct node *)malloc(sizeof(struct node));
+        r-&gt;data = x;
+        r-&gt;left = r-&gt;right = NULL;
+    } else if (x &lt; r-&gt;data)
+        r-&gt;left = insert(r-&gt;left, x);
+    else if (x &gt; r-&gt;data)
+        r-&gt;right = insert(r-&gt;right, x);
+    return r;
+}
+
+struct node *create() {
+    struct node *r = NULL;
+    int n, i, x;
+    printf(&quot;Enter number of nodes: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;Enter %d elements: &quot;, n);
+    for (i = 0; i &lt; n; i++) {
+        scanf(&quot;%d&quot;, &amp;x);
+        r = insert(r, x);
+    }
+    return r;
+}
+
+void preorder(struct node *r) {
+    if (r == NULL) return;
+    printf(&quot;%d &quot;, r-&gt;data);
+    preorder(r-&gt;left);
+    preorder(r-&gt;right);
+}
+
+void inorder(struct node *r) {
+    if (r == NULL) return;
+    inorder(r-&gt;left);
+    printf(&quot;%d &quot;, r-&gt;data);
+    inorder(r-&gt;right);
+}
+
+void postorder(struct node *r) {
+    if (r == NULL) return;
+    postorder(r-&gt;left);
+    postorder(r-&gt;right);
+    printf(&quot;%d &quot;, r-&gt;data);
+}
+
+/* swaps children in place - no new tree is created */
+void mirror(struct node *r) {
+    struct node *t;
+    if (r == NULL) return;
+    t = r-&gt;left;
+    r-&gt;left = r-&gt;right;
+    r-&gt;right = t;
+    mirror(r-&gt;left);
+    mirror(r-&gt;right);
+}
+
+int height(struct node *r) {
+    int lh, rh;
+    if (r == NULL) return 0;
+    lh = height(r-&gt;left);
+    rh = height(r-&gt;right);
+    return (lh &gt; rh ? lh : rh) + 1;
+}
+
+void printLevel(struct node *r, int level) {
+    if (r == NULL) return;
+    if (level == 1)
+        printf(&quot;%d &quot;, r-&gt;data);
+    else {
+        printLevel(r-&gt;left, level - 1);
+        printLevel(r-&gt;right, level - 1);
+    }
+}
+
+void levelWise(struct node *r) {
+    int i, h = height(r);
+    for (i = 1; i &lt;= h; i++) {
+        printf(&quot;Level %d: &quot;, i - 1);
+        printLevel(r, i);
+        printf(&quot;\n&quot;);
+    }
+}
+
+void leafNodes(struct node *r) {
+    if (r == NULL) return;
+    if (r-&gt;left == NULL &amp;&amp; r-&gt;right == NULL)
+        printf(&quot;%d &quot;, r-&gt;data);
+    leafNodes(r-&gt;left);
+    leafNodes(r-&gt;right);
+}
+
+int isEqual(struct node *a, struct node *b) {
+    if (a == NULL &amp;&amp; b == NULL) return 1;
+    if (a == NULL || b == NULL) return 0;
+    return a-&gt;data == b-&gt;data &amp;&amp;
+           isEqual(a-&gt;left, b-&gt;left) &amp;&amp;
+           isEqual(a-&gt;right, b-&gt;right);
+}
+
+int main() {
+    struct node *root = NULL, *root2 = NULL;
+    int choice;
+
+    while (1) {
+        printf(&quot;\n--- BINARY SEARCH TREE ---\n&quot;);
+        printf(&quot;1. Create BST\n2. Preorder\n3. Inorder\n4. Postorder\n&quot;);
+        printf(&quot;5. Mirror Image\n6. Height\n7. Level-wise Display\n&quot;);
+        printf(&quot;8. Leaf Nodes\n9. Equality of Two Trees\n10. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            root = create();
+            break;
+        case 2:
+            printf(&quot;Preorder: &quot;);
+            preorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 3:
+            printf(&quot;Inorder: &quot;);
+            inorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 4:
+            printf(&quot;Postorder: &quot;);
+            postorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 5:
+            mirror(root);
+            printf(&quot;Mirror image (level-wise):\n&quot;);
+            levelWise(root);
+            mirror(root); /* restore so the BST stays valid */
+            break;
+        case 6:
+            printf(&quot;Height = %d\n&quot;, height(root));
+            break;
+        case 7:
+            levelWise(root);
+            break;
+        case 8:
+            printf(&quot;Leaf nodes: &quot;);
+            leafNodes(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 9:
+            printf(&quot;Create second BST:\n&quot;);
+            root2 = create();
+            printf(isEqual(root, root2) ? &quot;Trees are EQUAL\n&quot; : &quot;Trees are NOT equal\n&quot;);
+            break;
+        case 10:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p14">
+  <div class="head"><span class="num">14</span><h2>BST: Insert, Search, Delete</h2></div>
+  <p class="stmt">Write a menu-driven program to create a Binary Search Tree and perform the following operations on it. a) Insertion of an element b) Searching of an element c) Deletion of element</p>
+  <div class="code">
+    <div class="bar"><span>14.c &middot; 112 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+struct node *insert(struct node *r, int x) {
+    if (r == NULL) {
+        r = (struct node *)malloc(sizeof(struct node));
+        r-&gt;data = x;
+        r-&gt;left = r-&gt;right = NULL;
+    } else if (x &lt; r-&gt;data)
+        r-&gt;left = insert(r-&gt;left, x);
+    else if (x &gt; r-&gt;data)
+        r-&gt;right = insert(r-&gt;right, x);
+    else
+        printf(&quot;Duplicate value not allowed\n&quot;);
+    return r;
+}
+
+struct node *search(struct node *r, int key) {
+    while (r != NULL &amp;&amp; r-&gt;data != key)
+        r = (key &lt; r-&gt;data) ? r-&gt;left : r-&gt;right;
+    return r;
+}
+
+struct node *findMin(struct node *r) {
+    while (r-&gt;left != NULL)
+        r = r-&gt;left;
+    return r;
+}
+
+struct node *deleteNode(struct node *r, int key) {
+    struct node *t;
+    if (r == NULL) {
+        printf(&quot;%d not found\n&quot;, key);
+        return NULL;
+    }
+    if (key &lt; r-&gt;data)
+        r-&gt;left = deleteNode(r-&gt;left, key);
+    else if (key &gt; r-&gt;data)
+        r-&gt;right = deleteNode(r-&gt;right, key);
+    else {
+        /* case 1 &amp; 2: zero or one child */
+        if (r-&gt;left == NULL) {
+            t = r-&gt;right;
+            free(r);
+            return t;
+        }
+        if (r-&gt;right == NULL) {
+            t = r-&gt;left;
+            free(r);
+            return t;
+        }
+        /* case 3: two children - replace with inorder successor */
+        t = findMin(r-&gt;right);
+        r-&gt;data = t-&gt;data;
+        r-&gt;right = deleteNode(r-&gt;right, t-&gt;data);
+    }
+    return r;
+}
+
+void inorder(struct node *r) {
+    if (r == NULL) return;
+    inorder(r-&gt;left);
+    printf(&quot;%d &quot;, r-&gt;data);
+    inorder(r-&gt;right);
+}
+
+int main() {
+    struct node *root = NULL;
+    int choice, x;
+
+    while (1) {
+        printf(&quot;\n--- BST OPERATIONS ---\n&quot;);
+        printf(&quot;1. Insert\n2. Search\n3. Delete\n4. Display (Inorder)\n5. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            root = insert(root, x);
+            break;
+        case 2:
+            printf(&quot;Enter element to search: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            if (search(root, x) != NULL)
+                printf(&quot;%d found in BST\n&quot;, x);
+            else
+                printf(&quot;%d not found\n&quot;, x);
+            break;
+        case 3:
+            printf(&quot;Enter element to delete: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            root = deleteNode(root, x);
+            break;
+        case 4:
+            printf(&quot;Inorder: &quot;);
+            inorder(root);
+            printf(&quot;\n&quot;);
+            break;
+        case 5:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p15">
+  <div class="head"><span class="num">15</span><h2>Threaded Binary Tree</h2></div>
+  <p class="stmt">Write a menu-driven program to implement the Threaded Binary Tree and perform the following operations on TBT: a. Creation of node b. Insertion of elements c. Searching d. Deletion of elements e. Print inorder traversal</p>
+  <div class="code">
+    <div class="bar"><span>15.c &middot; 238 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>/* Threaded Binary Tree (in-order threaded BST)
+   lthread = 1 -&gt; left pointer is a thread to inorder predecessor
+   rthread = 1 -&gt; right pointer is a thread to inorder successor */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *left, *right;
+    int lthread, rthread;
+};
+
+struct node *root = NULL;
+
+struct node *createNode(int x) {
+    struct node *n = (struct node *)malloc(sizeof(struct node));
+    n-&gt;data = x;
+    n-&gt;left = n-&gt;right = NULL;
+    n-&gt;lthread = n-&gt;rthread = 1;
+    return n;
+}
+
+void insert(int x) {
+    struct node *ptr = root, *par = NULL, *n;
+
+    while (ptr != NULL) {
+        if (x == ptr-&gt;data) {
+            printf(&quot;Duplicate value\n&quot;);
+            return;
+        }
+        par = ptr;
+        if (x &lt; ptr-&gt;data) {
+            if (ptr-&gt;lthread == 0) ptr = ptr-&gt;left;
+            else break;
+        } else {
+            if (ptr-&gt;rthread == 0) ptr = ptr-&gt;right;
+            else break;
+        }
+    }
+
+    n = createNode(x);
+    if (par == NULL) {
+        root = n;
+    } else if (x &lt; par-&gt;data) {
+        n-&gt;left = par-&gt;left;   /* predecessor thread */
+        n-&gt;right = par;        /* successor thread */
+        par-&gt;lthread = 0;
+        par-&gt;left = n;
+    } else {
+        n-&gt;left = par;
+        n-&gt;right = par-&gt;right;
+        par-&gt;rthread = 0;
+        par-&gt;right = n;
+    }
+    printf(&quot;%d inserted\n&quot;, x);
+}
+
+struct node *inorderSuccessor(struct node *p) {
+    if (p-&gt;rthread == 1)
+        return p-&gt;right;
+    p = p-&gt;right;
+    while (p-&gt;lthread == 0)
+        p = p-&gt;left;
+    return p;
+}
+
+struct node *inorderPredecessor(struct node *p) {
+    if (p-&gt;lthread == 1)
+        return p-&gt;left;
+    p = p-&gt;left;
+    while (p-&gt;rthread == 0)
+        p = p-&gt;right;
+    return p;
+}
+
+void inorder() {
+    struct node *p = root;
+    if (root == NULL) {
+        printf(&quot;Tree is empty\n&quot;);
+        return;
+    }
+    while (p-&gt;lthread == 0) /* go to leftmost node */
+        p = p-&gt;left;
+    printf(&quot;Inorder: &quot;);
+    while (p != NULL) {
+        printf(&quot;%d &quot;, p-&gt;data);
+        p = inorderSuccessor(p);
+    }
+    printf(&quot;\n&quot;);
+}
+
+void search(int key) {
+    struct node *p = root;
+    while (p != NULL) {
+        if (key == p-&gt;data) {
+            printf(&quot;%d found\n&quot;, key);
+            return;
+        }
+        if (key &lt; p-&gt;data) {
+            if (p-&gt;lthread == 0) p = p-&gt;left;
+            else break;
+        } else {
+            if (p-&gt;rthread == 0) p = p-&gt;right;
+            else break;
+        }
+    }
+    printf(&quot;%d not found\n&quot;, key);
+}
+
+/* Case A: leaf node */
+void caseA(struct node *par, struct node *ptr) {
+    if (par == NULL)
+        root = NULL;
+    else if (ptr == par-&gt;left) {
+        par-&gt;lthread = 1;
+        par-&gt;left = ptr-&gt;left;
+    } else {
+        par-&gt;rthread = 1;
+        par-&gt;right = ptr-&gt;right;
+    }
+    free(ptr);
+}
+
+/* Case B: node with exactly one child */
+void caseB(struct node *par, struct node *ptr) {
+    struct node *child, *s, *p;
+
+    child = (ptr-&gt;lthread == 0) ? ptr-&gt;left : ptr-&gt;right;
+
+    if (par == NULL)
+        root = child;
+    else if (ptr == par-&gt;left)
+        par-&gt;left = child;
+    else
+        par-&gt;right = child;
+
+    s = inorderSuccessor(ptr);
+    p = inorderPredecessor(ptr);
+
+    if (ptr-&gt;lthread == 0) /* had left subtree */
+        p-&gt;right = s;
+    else                   /* had right subtree */
+        s-&gt;left = p;
+
+    free(ptr);
+}
+
+/* Case C: node with two children */
+void caseC(struct node *ptr) {
+    struct node *parsucc = ptr, *succ = ptr-&gt;right;
+
+    while (succ-&gt;lthread == 0) {
+        parsucc = succ;
+        succ = succ-&gt;left;
+    }
+    ptr-&gt;data = succ-&gt;data;
+
+    if (succ-&gt;lthread == 1 &amp;&amp; succ-&gt;rthread == 1)
+        caseA(parsucc, succ);
+    else
+        caseB(parsucc, succ);
+}
+
+void deleteNode(int key) {
+    struct node *par = NULL, *ptr = root;
+
+    while (ptr != NULL) {
+        if (key == ptr-&gt;data)
+            break;
+        par = ptr;
+        if (key &lt; ptr-&gt;data) {
+            if (ptr-&gt;lthread == 0) ptr = ptr-&gt;left;
+            else { ptr = NULL; break; }
+        } else {
+            if (ptr-&gt;rthread == 0) ptr = ptr-&gt;right;
+            else { ptr = NULL; break; }
+        }
+    }
+
+    if (ptr == NULL) {
+        printf(&quot;%d not found\n&quot;, key);
+        return;
+    }
+
+    if (ptr-&gt;lthread == 0 &amp;&amp; ptr-&gt;rthread == 0)
+        caseC(ptr);
+    else if (ptr-&gt;lthread == 0 || ptr-&gt;rthread == 0)
+        caseB(par, ptr);
+    else
+        caseA(par, ptr);
+    printf(&quot;%d deleted\n&quot;, key);
+}
+
+int main() {
+    int choice, x, n, i;
+
+    while (1) {
+        printf(&quot;\n--- THREADED BINARY TREE ---\n&quot;);
+        printf(&quot;1. Create (insert n nodes)\n2. Insert Element\n3. Search\n&quot;);
+        printf(&quot;4. Delete Element\n5. Inorder Traversal\n6. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter number of nodes: &quot;);
+            scanf(&quot;%d&quot;, &amp;n);
+            printf(&quot;Enter %d elements: &quot;, n);
+            for (i = 0; i &lt; n; i++) {
+                scanf(&quot;%d&quot;, &amp;x);
+                insert(x);
+            }
+            break;
+        case 2:
+            printf(&quot;Enter element: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            insert(x);
+            break;
+        case 3:
+            printf(&quot;Enter element to search: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            search(x);
+            break;
+        case 4:
+            printf(&quot;Enter element to delete: &quot;);
+            scanf(&quot;%d&quot;, &amp;x);
+            deleteNode(x);
+            break;
+        case 5:
+            inorder();
+            break;
+        case 6:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p16">
+  <div class="head"><span class="num">16</span><h2>Graph: BFS</h2></div>
+  <p class="stmt">Write a menu-driven C program to implement graph traversal techniques using Breadth First Search (BFS). The graph should be represented using an adjacency matrix. The program should allow users to create a graph and perform different traversal operations. The program must perform the following operations: 1. Create Graph 2. Display Graph 3. Perform BFS Traversal</p>
+  <div class="code">
+    <div class="bar"><span>16.c &middot; 104 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 20
+
+int adj[MAX][MAX];
+int n = 0;
+
+void createGraph() {
+    int edges, i, j, u, v, type;
+    printf(&quot;Enter number of vertices: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;1. Undirected  2. Directed : &quot;);
+    scanf(&quot;%d&quot;, &amp;type);
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; n; j++)
+            adj[i][j] = 0;
+    printf(&quot;Enter number of edges: &quot;);
+    scanf(&quot;%d&quot;, &amp;edges);
+    for (i = 0; i &lt; edges; i++) {
+        printf(&quot;Enter edge %d (u v), vertices 0 to %d: &quot;, i + 1, n - 1);
+        scanf(&quot;%d %d&quot;, &amp;u, &amp;v);
+        if (u &lt; 0 || v &lt; 0 || u &gt;= n || v &gt;= n) {
+            printf(&quot;Invalid edge\n&quot;);
+            i--;
+            continue;
+        }
+        adj[u][v] = 1;
+        if (type == 1)
+            adj[v][u] = 1;
+    }
+}
+
+void displayGraph() {
+    int i, j;
+    if (n == 0) {
+        printf(&quot;Graph not created\n&quot;);
+        return;
+    }
+    printf(&quot;Adjacency Matrix:\n    &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%3d&quot;, i);
+    printf(&quot;\n&quot;);
+    for (i = 0; i &lt; n; i++) {
+        printf(&quot;%3d &quot;, i);
+        for (j = 0; j &lt; n; j++)
+            printf(&quot;%3d&quot;, adj[i][j]);
+        printf(&quot;\n&quot;);
+    }
+}
+
+void bfs(int start) {
+    int queue[MAX], front = 0, rear = -1;
+    int visited[MAX] = {0};
+    int i, v;
+
+    if (start &lt; 0 || start &gt;= n) {
+        printf(&quot;Invalid start vertex\n&quot;);
+        return;
+    }
+    printf(&quot;BFS Traversal: &quot;);
+    visited[start] = 1;
+    queue[++rear] = start;
+
+    while (front &lt;= rear) {
+        v = queue[front++];
+        printf(&quot;%d &quot;, v);
+        for (i = 0; i &lt; n; i++) {
+            if (adj[v][i] == 1 &amp;&amp; !visited[i]) {
+                visited[i] = 1;
+                queue[++rear] = i;
+            }
+        }
+    }
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    int choice, s;
+
+    while (1) {
+        printf(&quot;\n--- GRAPH (BFS) ---\n&quot;);
+        printf(&quot;1. Create Graph\n2. Display Graph\n3. BFS Traversal\n4. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            createGraph();
+            break;
+        case 2:
+            displayGraph();
+            break;
+        case 3:
+            printf(&quot;Enter starting vertex: &quot;);
+            scanf(&quot;%d&quot;, &amp;s);
+            bfs(s);
+            break;
+        case 4:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p17">
+  <div class="head"><span class="num">17</span><h2>Graph: DFS</h2></div>
+  <p class="stmt">Write a menu-driven C program to implement graph traversal techniques using Depth First Search (DFS). The graph should be represented using an adjacency matrix. The program should allow users to create a graph and perform different traversal operations. The program must perform the following operations: 1. Create Graph 2. Display Graph 3. Perform DFS Traversal</p>
+  <div class="code">
+    <div class="bar"><span>17.c &middot; 122 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 20
+
+int adj[MAX][MAX];
+int visited[MAX];
+int n = 0;
+
+void createGraph() {
+    int edges, i, j, u, v, type;
+    printf(&quot;Enter number of vertices: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;1. Undirected  2. Directed : &quot;);
+    scanf(&quot;%d&quot;, &amp;type);
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; n; j++)
+            adj[i][j] = 0;
+    printf(&quot;Enter number of edges: &quot;);
+    scanf(&quot;%d&quot;, &amp;edges);
+    for (i = 0; i &lt; edges; i++) {
+        printf(&quot;Enter edge %d (u v), vertices 0 to %d: &quot;, i + 1, n - 1);
+        scanf(&quot;%d %d&quot;, &amp;u, &amp;v);
+        if (u &lt; 0 || v &lt; 0 || u &gt;= n || v &gt;= n) {
+            printf(&quot;Invalid edge\n&quot;);
+            i--;
+            continue;
+        }
+        adj[u][v] = 1;
+        if (type == 1)
+            adj[v][u] = 1;
+    }
+}
+
+void displayGraph() {
+    int i, j;
+    if (n == 0) {
+        printf(&quot;Graph not created\n&quot;);
+        return;
+    }
+    printf(&quot;Adjacency Matrix:\n    &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%3d&quot;, i);
+    printf(&quot;\n&quot;);
+    for (i = 0; i &lt; n; i++) {
+        printf(&quot;%3d &quot;, i);
+        for (j = 0; j &lt; n; j++)
+            printf(&quot;%3d&quot;, adj[i][j]);
+        printf(&quot;\n&quot;);
+    }
+}
+
+/* Recursive DFS */
+void dfs(int v) {
+    int i;
+    visited[v] = 1;
+    printf(&quot;%d &quot;, v);
+    for (i = 0; i &lt; n; i++)
+        if (adj[v][i] == 1 &amp;&amp; !visited[i])
+            dfs(i);
+}
+
+/* Non-recursive DFS using an explicit stack */
+void dfsStack(int start) {
+    int stack[MAX * MAX], top = -1;
+    int vis[MAX] = {0};
+    int i, v;
+
+    stack[++top] = start;
+    while (top != -1) {
+        v = stack[top--];
+        if (vis[v])
+            continue;
+        vis[v] = 1;
+        printf(&quot;%d &quot;, v);
+        for (i = n - 1; i &gt;= 0; i--) /* reverse so smaller vertex is visited first */
+            if (adj[v][i] == 1 &amp;&amp; !vis[i])
+                stack[++top] = i;
+    }
+}
+
+int main() {
+    int choice, s, i;
+
+    while (1) {
+        printf(&quot;\n--- GRAPH (DFS) ---\n&quot;);
+        printf(&quot;1. Create Graph\n2. Display Graph\n3. DFS Traversal (recursive)\n&quot;);
+        printf(&quot;4. DFS Traversal (using stack)\n5. Exit\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+
+        switch (choice) {
+        case 1:
+            createGraph();
+            break;
+        case 2:
+            displayGraph();
+            break;
+        case 3:
+        case 4:
+            printf(&quot;Enter starting vertex: &quot;);
+            scanf(&quot;%d&quot;, &amp;s);
+            if (s &lt; 0 || s &gt;= n) {
+                printf(&quot;Invalid start vertex\n&quot;);
+                break;
+            }
+            printf(&quot;DFS Traversal: &quot;);
+            if (choice == 3) {
+                for (i = 0; i &lt; n; i++)
+                    visited[i] = 0;
+                dfs(s);
+            } else {
+                dfsStack(s);
+            }
+            printf(&quot;\n&quot;);
+            break;
+        case 5:
+            return 0;
+        default:
+            printf(&quot;Invalid choice\n&quot;);
+        }
+    }
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p18">
+  <div class="head"><span class="num">18</span><h2>Prim&#x27;s Algorithm (MST)</h2></div>
+  <p class="stmt">Implement Prim&#x27;s algorithm to find the Minimum Spanning Tree (MST)</p>
+  <div class="code">
+    <div class="bar"><span>18.c &middot; 69 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 20
+#define INF 99999
+
+int cost[MAX][MAX];
+int n;
+
+void readGraph() {
+    int i, j;
+    printf(&quot;Enter number of vertices: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;Enter cost adjacency matrix (0 if no edge):\n&quot;);
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; n; j++) {
+            scanf(&quot;%d&quot;, &amp;cost[i][j]);
+            if (cost[i][j] == 0 &amp;&amp; i != j)
+                cost[i][j] = INF;
+        }
+}
+
+void prims(int start) {
+    int visited[MAX] = {0};
+    int dist[MAX], parent[MAX];
+    int i, j, u, min, total = 0;
+
+    for (i = 0; i &lt; n; i++) {
+        dist[i] = cost[start][i];
+        parent[i] = start;
+    }
+    visited[start] = 1;
+    dist[start] = 0;
+
+    printf(&quot;\nEdges in MST:\n&quot;);
+    for (i = 1; i &lt; n; i++) {
+        /* pick the nearest unvisited vertex */
+        min = INF;
+        u = -1;
+        for (j = 0; j &lt; n; j++)
+            if (!visited[j] &amp;&amp; dist[j] &lt; min) {
+                min = dist[j];
+                u = j;
+            }
+        if (u == -1) {
+            printf(&quot;Graph is not connected\n&quot;);
+            return;
+        }
+        visited[u] = 1;
+        total += min;
+        printf(&quot;%d - %d  (cost %d)\n&quot;, parent[u], u, min);
+
+        /* update distances of remaining vertices */
+        for (j = 0; j &lt; n; j++)
+            if (!visited[j] &amp;&amp; cost[u][j] &lt; dist[j]) {
+                dist[j] = cost[u][j];
+                parent[j] = u;
+            }
+    }
+    printf(&quot;Total cost of MST = %d\n&quot;, total);
+}
+
+int main() {
+    int s;
+    readGraph();
+    printf(&quot;Enter starting vertex (0 to %d): &quot;, n - 1);
+    scanf(&quot;%d&quot;, &amp;s);
+    prims(s);
+    return 0;
+}
+</code></pre>
+  </div>
+</section>
+
+<section class="card" id="p19">
+  <div class="head"><span class="num">19</span><h2>Dijkstra&#x27;s Algorithm</h2></div>
+  <p class="stmt">Implement Dijkstra&#x27;s algorithm to find the shortest path from a source vertex to all other vertices</p>
+  <div class="code">
+    <div class="bar"><span>19.c &middot; 82 lines</span><button class="copy">Copy code</button></div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+#define MAX 20
+#define INF 99999
+
+int cost[MAX][MAX];
+int n;
+
+void readGraph() {
+    int i, j;
+    printf(&quot;Enter number of vertices: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;Enter cost adjacency matrix (0 if no edge):\n&quot;);
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; n; j++) {
+            scanf(&quot;%d&quot;, &amp;cost[i][j]);
+            if (cost[i][j] == 0 &amp;&amp; i != j)
+                cost[i][j] = INF;
+        }
+}
+
+void printPath(int parent[], int v) {
+    if (parent[v] == -1) {
+        printf(&quot;%d&quot;, v);
+        return;
+    }
+    printPath(parent, parent[v]);
+    printf(&quot; -&gt; %d&quot;, v);
+}
+
+void dijkstra(int src) {
+    int dist[MAX], visited[MAX] = {0}, parent[MAX];
+    int i, j, u, min;
+
+    for (i = 0; i &lt; n; i++) {
+        dist[i] = INF;
+        parent[i] = -1;
+    }
+    dist[src] = 0;
+
+    for (i = 0; i &lt; n - 1; i++) {
+        /* pick unvisited vertex with smallest distance */
+        min = INF;
+        u = -1;
+        for (j = 0; j &lt; n; j++)
+            if (!visited[j] &amp;&amp; dist[j] &lt; min) {
+                min = dist[j];
+                u = j;
+            }
+        if (u == -1)
+            break; /* remaining vertices unreachable */
+        visited[u] = 1;
+
+        /* relax edges from u */
+        for (j = 0; j &lt; n; j++)
+            if (!visited[j] &amp;&amp; cost[u][j] != INF &amp;&amp;
+                dist[u] + cost[u][j] &lt; dist[j]) {
+                dist[j] = dist[u] + cost[u][j];
+                parent[j] = u;
+            }
+    }
+
+    printf(&quot;\nVertex\tDistance\tPath\n&quot;);
+    for (i = 0; i &lt; n; i++) {
+        if (dist[i] == INF) {
+            printf(&quot;%d\tINF\t\tunreachable\n&quot;, i);
+        } else {
+            printf(&quot;%d\t%d\t\t&quot;, i, dist[i]);
+            printPath(parent, i);
+            printf(&quot;\n&quot;);
+        }
+    }
+}
+
+int main() {
+    int s;
+    readGraph();
+    printf(&quot;Enter source vertex (0 to %d): &quot;, n - 1);
+    scanf(&quot;%d&quot;, &amp;s);
+    dijkstra(s);
+    return 0;
+}
+</code></pre>
+  </div>
+</section>
+  </main>
+</div>
+<script>
+  // Copy buttons: copy the original text, not the highlighted HTML
+  document.querySelectorAll('.card').forEach(card => {
+    const codeEl = card.querySelector('code');
+    const raw = codeEl.textContent;
+    const btn = card.querySelector('.copy');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(raw); }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = raw; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      btn.textContent = 'Copied!'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = 'Copy code'; btn.classList.remove('done'); }, 1500);
+    });
+    codeEl.innerHTML = highlight(raw);
+  });
+
+  // Small C syntax highlighter
+  function highlight(src) {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const kw = /^(if|else|while|for|do|return|break|continue|switch|case|default|struct|union|sizeof|typedef)$/;
+    const ty = /^(int|char|void|float|double|long|short|unsigned|const|static)$/;
+    const re = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(^[ \t]*#[^\n]*)|(\b\d+\b)|(\b[A-Za-z_]\w*\b)/gm;
+    let out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const t = esc(m[0]);
+      if (m[1]) out += `<span class="c">${t}</span>`;
+      else if (m[2]) out += `<span class="s">${t}</span>`;
+      else if (m[3]) out += `<span class="p">${t}</span>`;
+      else if (m[4]) out += `<span class="n">${t}</span>`;
+      else if (kw.test(m[0])) out += `<span class="k">${t}</span>`;
+      else if (ty.test(m[0])) out += `<span class="t">${t}</span>`;
+      else out += t;
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  // Sidebar filter
+  document.getElementById('filter').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('#links a').forEach(a => {
+      a.style.display = a.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // Highlight current section in sidebar
+  const links = [...document.querySelectorAll('#links a')];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  document.querySelectorAll('.card').forEach(c => obs.observe(c));
+</script>
+</body>
+</html>
